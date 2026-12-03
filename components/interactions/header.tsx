@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
+import { dictionaries, type Locale } from "@/lib/i18n";
 
-const links = ["Services", "About", "Process", "Contact"];
+const links = ["services", "about", "process", "contact"] as const;
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].nav;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -37,14 +39,15 @@ export function Header() {
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <a className="brand-logo" href="#home" aria-label="Clever Works — Building Ideas. Creating Impact."><Image src="/clever-works-icon.png" alt="Clever Works — Building Ideas. Creating Impact." width={1020} height={1020} sizes="64px" priority /></a>
-      <nav className={open ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-        {links.map((link) => <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)}>{link}</a>)}
-        <a className="mobile-nav-cta" href="#contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={16} /></a>
+      <a className="brand-logo" href="#home" aria-label={t.logoAlt}><Image src="/clever-works-icon.png" alt={t.logoAlt} width={1020} height={1020} sizes="64px" priority /></a>
+      <nav className={open ? "main-nav nav-open" : "main-nav"} aria-label={t.main}>
+        {links.map((link) => <a key={link} href={`#${link}`} onClick={() => setOpen(false)}>{t[link]}</a>)}
+        <a className="mobile-nav-cta" href="#contact" onClick={() => setOpen(false)}>{t.talk} <ArrowUpRight size={16} /></a>
       </nav>
-      <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button>
-      <a className="header-cta" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
-      <button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+      <a className="lang-switch" href={t.switchHref} hrefLang={t.switchLang} lang={t.switchLang} aria-label={t.switchAria} title={t.switchAria}><Languages size={15} /><span>{t.switchLabel}</span></a>
+      <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? t.toLight : t.toDark} title={theme === "dark" ? t.toLight : t.toDark}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button>
+      <a className="header-cta" href="#contact">{t.talk} <ArrowUpRight size={16} /></a>
+      <button className="menu-toggle" type="button" aria-label={open ? t.closeNav : t.openNav} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     </header>
   );
 }

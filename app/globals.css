@@ -413,3 +413,92 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #65e
 .form-error a{text-decoration:underline}
 :root[data-theme="light"] .form-error{color:#b3453a}
 .form-submit:disabled{opacity:.7;cursor:progress}
+
+
+/* ==========================================================================
+   Arabic touch
+   Eight-point star (khatam) from the Clevers Work mark, a faint girih-style
+   pattern on the quieter bands, Amiri captions beside the section labels,
+   and a sand-gold accent taken from the logo's diamond.
+   ========================================================================== */
+:root{--gold:#cdb65e;--gold-soft:rgba(205,182,94,.55);--arabic:var(--font-amiri),"Amiri",serif;--arabesque:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23cdb65e' stroke-width='1'%3E%3Crect x='29' y='29' width='30' height='30'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3Cpath d='M0 44h21.8M66.2 44H88M44 0v21.8M44 66.2V88'/%3E%3Cpath d='M0 10L10 0M78 0l10 10M88 78l-10 10M10 88L0 78'/%3E%3Cpath d='M0 0l22.8 22.8M88 0L65.2 22.8M88 88L65.2 65.2M0 88l22.8-22.8' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme="light"]{--gold:#9a7b25;--gold-soft:rgba(154,123,37,.5);--arabesque:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23176b58' stroke-width='1'%3E%3Crect x='29' y='29' width='30' height='30'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3Cpath d='M0 44h21.8M66.2 44H88M44 0v21.8M44 66.2V88'/%3E%3Cpath d='M0 10L10 0M78 0l10 10M88 78l-10 10M10 88L0 78'/%3E%3Cpath d='M0 0l22.8 22.8M88 0L65.2 22.8M88 88L65.2 65.2M0 88l22.8-22.8' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Eight-point star */
+.eight-star{display:inline-block;flex-shrink:0;vertical-align:middle;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linejoin:round}
+.eight-star circle{fill:var(--gold);stroke:none}
+
+/* Star divider (under the Bismillah) */
+.star-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;width:min(240px,70%)}
+.star-divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+.star-divider i:last-child{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.hero-blessing .bismillah{color:#e9dcae}
+:root[data-theme="light"] .hero-blessing .bismillah{color:#164c4b}
+
+/* Arabic captions next to section labels */
+.arabic-caption{font-family:var(--arabic);letter-spacing:0;text-transform:none;line-height:1}
+.section-label .label-arabic{display:inline-flex;flex-direction:row-reverse;align-items:center;gap:11px;color:var(--gold);font-size:17px;font-weight:400;transform:translateY(-1px)}
+.section-label .label-arabic:before{content:"";width:18px;height:1px;background:var(--gold-soft)}
+.section-label .label-star{width:13px;height:13px}
+@media(max-width:760px){.section-label .label-arabic{font-size:15px;gap:8px}.section-label .label-arabic:before{width:12px}}
+
+/* Faint arabesque pattern on quiet bands */
+.about-band,.cta-section,.site-footer{position:relative;isolation:isolate}
+.arabesque-pattern{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--arabesque);background-size:88px 88px;background-position:center;opacity:.07}
+.about-band .arabesque-pattern{-webkit-mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 70%,#000),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 70%,#000),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cta-section .arabesque-pattern{opacity:.06;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 22%,#000 75%),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:radial-gradient(ellipse at 50% 50%,transparent 22%,#000 75%),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.site-footer .arabesque-pattern{opacity:.05;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+:root[data-theme="light"] .arabesque-pattern{opacity:.06}
+.cta-inner,.about-inner,.footer-main,.footer-bottom{position:relative;z-index:1}
+
+/* About band: gold star replaces the asterisk */
+.about-asterisk{display:inline-flex;color:var(--gold)}
+.about-asterisk .eight-star{width:40px;height:40px;stroke-width:1.1}
+@media(max-width:760px){.about-asterisk .eight-star{width:26px;height:26px}}
+
+/* Gold hairline on the CTA top edge and footer top */
+.site-footer:before{content:"";position:absolute;top:0;left:50%;width:min(420px,60%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);pointer-events:none}
+
+/* Footer: Arabic-motif logo + Arabic tagline */
+.footer-logo-wrap{display:block;width:180px}
+.footer-logo-img{display:block;width:100%;height:auto}
+.footer-arabic{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:22px}
+.footer-bottom-mid{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:760px){.footer-logo-wrap{width:150px}.footer-arabic{font-size:19px}}
+
+/* ==========================================================================
+   Language switch + Arabic (RTL) version
+   ========================================================================== */
+.lang-switch{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;margin-inline-start:auto;margin-inline-end:10px;border:1px solid var(--line);border-radius:999px;color:#cfe3dd;font:500 13px/1 var(--sans);transition:border-color .2s,background .2s,color .2s}
+.lang-switch:hover{border-color:var(--gold-soft);color:#fff;background:rgba(205,182,94,.08)}
+.lang-switch svg{color:var(--gold)}
+.lang-switch[lang="ar"] span{font-family:var(--font-tajawal),"Tajawal",var(--arabic);font-size:15px;font-weight:700}
+:root[data-theme="light"] .lang-switch{color:#102c36;border-color:rgba(16,44,54,.18)}
+@media(max-width:760px){.lang-switch{height:35px;padding:0 10px;margin-inline-end:8px;font-size:12px}}
+
+/* Arabic typography: Tajawal for UI and headings, Amiri stays for ornaments */
+:root[lang="ar"]{--sans:var(--font-tajawal),"Tajawal",var(--font-dm-sans),sans-serif;--display:var(--font-tajawal),"Tajawal",var(--font-space-grotesk),sans-serif;--mono:var(--font-tajawal),"Tajawal",var(--font-dm-mono),monospace}
+:root[lang="ar"] body{font-size:16px;line-height:1.8}
+/* Arabic letters must join, so no tracking anywhere */
+:root[lang="ar"] *,:root[lang="ar"] *:before,:root[lang="ar"] *:after{letter-spacing:0!important}
+:root[lang="ar"] h1,:root[lang="ar"] h2,:root[lang="ar"] h3{font-weight:800;line-height:1.3}
+:root[lang="ar"] .section-label,:root[lang="ar"] .hero-eyebrow,:root[lang="ar"] .hero-motto,:root[lang="ar"] .footer-eyebrow,:root[lang="ar"] .footer-bottom,:root[lang="ar"] .cta-footnote,:root[lang="ar"] .contact-aside,:root[lang="ar"] .footer-links>span{font-weight:700}
+:root[lang="ar"] .section-label{font-size:14px}
+:root[lang="ar"] .hero-eyebrow,:root[lang="ar"] .hero-motto{font-size:13px}
+:root[lang="ar"] .footer-eyebrow,:root[lang="ar"] .footer-bottom,:root[lang="ar"] .cta-footnote,:root[lang="ar"] .contact-aside,:root[lang="ar"] .footer-links>span{font-size:12px}
+/* Mirror directional arrows (scale composes with the existing hover transforms) */
+[dir="rtl"] .lucide-arrow-up-right,[dir="rtl"] .lucide-arrow-right,[dir="rtl"] .lucide-arrow-down-right,[dir="rtl"] .lucide-move-up-right{scale:-1 1}
+[dir="rtl"] .benefits li span,[dir="rtl"] .note-symbol{display:inline-block;scale:-1 1}
+/* The English client preview inside the work card stays left to right */
+[dir="rtl"] .vriddhi-site{text-align:left}
+/* RTL: floating actions and FAQ sit on the left, hero cues mirror */
+[dir="rtl"] .floating-actions,[dir="rtl"] .faq-launcher,[dir="rtl"] .faq-chat{right:auto!important;left:24px}
+[dir="rtl"] .faq-chat{transform-origin:0 100%}
+[dir="rtl"] .scroll-cue{left:auto;right:max(48px,calc((100vw - 1240px)/2))}
+[dir="rtl"] .visual-caption{right:auto;left:15px}
+@media(max-width:760px){[dir="rtl"] .floating-actions,[dir="rtl"] .faq-launcher{left:16px}[dir="rtl"] .faq-chat{left:12px}}
+/* Header layout with the language switch: nav centred, switch + theme + CTA grouped at the end */
+.site-header .theme-toggle{margin:0;margin-inline-end:10px}
+.site-header .lang-switch{margin-inline-start:auto}
+@media(min-width:761px){.site-header .main-nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:760px){.site-header .theme-toggle{margin:0;margin-inline-end:10px}}

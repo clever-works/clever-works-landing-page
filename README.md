@@ -1,6 +1,6 @@
-# Clever Works website
+# Clevers Work website
 
-A responsive Next.js App Router website for Clever Works.
+A responsive Next.js App Router website for Clevers Work.
 
 ## Getting started
 

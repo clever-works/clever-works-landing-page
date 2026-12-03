@@ -12,24 +12,25 @@ import { Services } from "@/components/sections/services";
 import { Tech } from "@/components/sections/tech";
 import { Why } from "@/components/sections/why";
 import { Work } from "@/components/sections/work";
+import type { Locale } from "@/lib/i18n";
 
-export default function Home() {
+export function HomePage({ locale }: { locale: Locale }) {
   return <>
-    <Header />
+    <Header locale={locale} />
     <main>
-      <Hero />
-      <IntroStrip />
-      <Services />
-      <Why />
-      <Work />
-      <Tech />
-      <Process />
-      <AboutBand />
-      <Cta />
-      <Contact />
+      <Hero locale={locale} />
+      <IntroStrip locale={locale} />
+      <Services locale={locale} />
+      <Why locale={locale} />
+      <Work locale={locale} />
+      <Tech locale={locale} />
+      <Process locale={locale} />
+      <AboutBand locale={locale} />
+      <Cta locale={locale} />
+      <Contact locale={locale} />
     </main>
-    <Footer />
-    <FAQChatbot />
-    <FloatingContactActions />
+    <Footer locale={locale} />
+    <FAQChatbot locale={locale} />
+    <FloatingContactActions locale={locale} />
   </>;
 }

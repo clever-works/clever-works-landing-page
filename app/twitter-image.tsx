@@ -1,6 +1,6 @@
 import { renderShareCard, shareCardSize } from "@/lib/share-card";
 
-export const alt = "Clever Works — Building Ideas. Creating Impact.";
+export const alt = "Clevers Work — Building Ideas. Creating Impact.";
 export const size = shareCardSize;
 export const contentType = "image/png";
 
